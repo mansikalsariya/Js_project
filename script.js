@@ -1,51 +1,29 @@
-let slider = {
-    slides: document.querySelectorAll('.slide'),
-    currentslide: 0,
-    intervalId: null, // To store the interval ID for clearing it later
+  let currentSlide = 0;
+  const slides = document.querySelectorAll(".slide");
 
-    init: function () {
-        if (!this.slides.length) {
-            console.log("No slides found");
-            return;
-        }
-        this.showSlide(this.currentslide);
-        this.startAutoSlide(); // Start automatic sliding
-    },
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.remove("active");
+    });
+    slides[index].classList.add("active");
+  }
 
-    showSlide: function (index) {
-        this.slides.forEach((slide) => {
-            slide.classList.remove('active');
-        });
-        this.slides[index].classList.add('active');
-    },
+  function showNext() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
 
-    prev: function () {
-        this.currentslide = (this.currentslide - 1 + this.slides.length) % this.slides.length;
-        this.showSlide(this.currentslide);
-    },
+  function showPrev() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
 
-    next: function () {
-        this.currentslide = (this.currentslide + 1) % this.slides.length;
-        this.showSlide(this.currentslide);
-    },
+  setInterval(showNext, 4000);
 
-    startAutoSlide: function () {
-        // Clear any existing interval to avoid multiple intervals running
-        if (this.intervalId) {
-            clearInterval(this.intervalId);
-        }
-        // Set an interval to automatically change slides every 3 seconds
-        this.intervalId = setInterval(() => this.next(), 5000);
-    },
+  
+  showSlide(currentSlide);
 
-    stopAutoSlide: function () {
-        // Clear the interval to stop automatic sliding
-        if (this.intervalId) {
-            clearInterval(this.intervalId);
-            this.intervalId = null;
-        }
-    }
-};
+
 
 
 
@@ -55,12 +33,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const loader = document.getElementById('loader');
     const content = document.getElementById('content');
 
-    // Simulate a delay (e.g., data fetching or content rendering)
+
     setTimeout(() => {
         loader.style.opacity = '0';
         loader.style.visibility = 'hidden';
         content.style.display = 'block';
-    }, 2000); // Adjust the delay as needed (2000ms = 2 second)
+    }, 2000); 
 });
 
 
@@ -182,7 +160,7 @@ const products = [
         id: 13,
         name: 'T-shirt_men',
         price: 60,
-        category: 'New Arrival',
+        category: 'Featured',
         inStock: true,
         image: 'image/men4.webp'
 
@@ -191,7 +169,7 @@ const products = [
         id: 14,
         name: 'Executive Couture',
         price: 50,
-        category: 'New Arrival',
+        category: 'Featured',
         inStock: true,
         image: 'image/men5.webp'
     },
@@ -200,7 +178,7 @@ const products = [
         id: 15,
         name: 'Noble Threads',
         price: 60,
-        category: 'New Arrival',
+        category: 'Featured',
         inStock: true,
         image: 'image/men6.webp'
     },
@@ -209,7 +187,7 @@ const products = [
         id: 16,
         name: 'Premier Formals',
         price: 40,
-        category: 'New Arrival',
+        category: 'Featured',
         inStock: true,
         image: 'image/men7.webp'
     },
@@ -218,7 +196,7 @@ const products = [
         id: 17,
         name: 'Little Trendsetters',
         price: 90,
-        category: 'New Arrival',
+        category: 'Featured',
         inStock: false,
         image: 'image/kids1.webp'
     },
@@ -245,7 +223,7 @@ const products = [
         id: 20,
         name: 'Playful Threads',
         price: 70,
-        category: 'Featured',
+        category: 'New Arrival',
         inStock: false,
         image: 'image/kids4.webp'
     },
@@ -272,7 +250,7 @@ const products = [
         id: 23,
         name: 'Joyful Jumpsuits',
         price: 90,
-        category: 'Featured',
+        category: 'New Arrival',
         inStock: false,
         image: 'image/kids7.webp'
     },
@@ -290,7 +268,7 @@ const products = [
 
 function displayProducts(productsToDisplay) {
     const productList = document.getElementById('productList');
-    productList.innerHTML = ''; // Clear previous list
+    productList.innerHTML = ''; 
 
     productsToDisplay.forEach(product => {
         const productItem = document.createElement('li');
@@ -393,5 +371,5 @@ document.querySelectorAll('.add-to-cart').forEach(button => {
     });
 });
 
-updateCartCount(); // Initialize cart count
+updateCartCount(); 
 

@@ -173,8 +173,8 @@
         });
 
         function loginValidation() {
-            let email = document.getElementById('loginEmail').value;
-            let password = document.getElementById('loginPassword').value;
+            let email = document.getElementById('loginEmail').value.trim();
+            let password = document.getElementById('loginPassword').value.trim();
 
             document.getElementById('error_loginEmail').innerText = "";
             document.getElementById('error_loginPassword').innerText = "";
@@ -200,6 +200,7 @@
 
             if (valid) {
                 alert("Login successful!");
+                window.location.href = "index.html"; // ✅ Redirect to index.html
             }
         }
     </script>

@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Product Details</title>
     <link rel="stylesheet" href="styles.css">
+    
     <style>
         .product-container {
             display: flex;
@@ -60,6 +61,25 @@
             color: #fff !important;
             text-decoration: none;
         }
+        @media (max-width: 768px) {
+    .product-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .product-details {
+        margin-left: 0;
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .product-image img {
+        height: auto;
+        max-height: 300px;
+        object-fit: contain;
+    }
+}
+
     </style>
 </head>
 
@@ -86,7 +106,8 @@
                     <label for="quantity-select">Select Quantity:</label>
                     <input type="number" id="quantity-select" min="1" value="1">
 
-                    <button id="add-to-cart"><a href="index1.html">BACK</a></button>
+                    <button id="add-to-cart" class="add-to-cart btn btn-primary" data-product-id="${product.id}" data-product-name="${product.name}" data-product-price="${product.price}" data-product-image="${product.image}">Add to Cart</button>
+
                 </div>
             </div>
         </div>
@@ -180,7 +201,7 @@
                     id: 9,
                     name: 'Black_shirt',
                     price: 25,
-                    category: 'Featured',
+                    category: 'New Arrival',
                     inStock: true,
                     image: 'image/men1.webp'
                 },
@@ -189,7 +210,7 @@
                     id: 10,
                     name: 'Bold Attire',
                     price: 60,
-                    category: 'Featured',
+                    category: 'New Arrival',
                     inStock: true,
                     image: 'image/men2.webp'
                 },
@@ -198,7 +219,7 @@
                     id: 11,
                     name: 'Maverick Styles',
                     price: 25,
-                    category: 'Featured',
+                    category: 'New Arrival',
                     inStock: true,
                     image: 'image/men4.webp'
                 },
@@ -207,7 +228,7 @@
                     id: 12,
                     name: 'Prestige Formalwear',
                     price: 40,
-                    category: 'Featured',
+                    category: 'New Arrival',
                     inStock: true,
                     image: 'image/men8.webp'
                 },
@@ -252,7 +273,7 @@
                     id: 17,
                     name: 'Little Trendsetters',
                     price: 90,
-                    category: 'New Arrival',
+                    category: 'Featured',
                     inStock: false,
                     image: 'image/kids1.webp'
                 },
@@ -261,7 +282,7 @@
                     id: 18,
                     name: 'Tiny Treasures',
                     price: 90,
-                    category: 'New Arrival',
+                    category: 'Featured',
                     inStock: false,
                     image: 'image/kids2.webp'
                 },
@@ -288,7 +309,7 @@
                     id: 21,
                     name: 'Mini Marvels',
                     price: 90,
-                    category: 'New Arrival',
+                    category: 'Featured',
                     inStock: false,
                     image: 'image/kid5.webp'
                 },
@@ -297,7 +318,7 @@
                     id: 22,
                     name: 'Kiddo Kingdom',
                     price: 90,
-                    category: 'New Arrival',
+                    category: 'Featured',
                     inStock: false,
                     image: 'image/kids6.webp'
                 },
@@ -315,7 +336,7 @@
                     id: 24,
                     name: 'T-shirt_men',
                     price: 70,
-                    category: 'Charming Cubs',
+                    category: 'Featured',
                     inStock: false,
                     image: 'image/kind3.webp'
                 },
@@ -346,6 +367,19 @@
                 alert(`Added ${quantity} item(s) of size ${size} to your cart.`);
             });
         });
+
+        document.getElementById('add-to-cart').addEventListener('click', function () {
+    const size = document.getElementById('size-select').value;
+    const quantity = document.getElementById('quantity-select').value;
+
+    console.log('Size:', size);
+    console.log('Quantity:', quantity);
+
+    alert(`Added ${quantity} item(s) of size ${size} to your cart.`);
+
+    window.location.href = "index.html";
+});
+
     </script>
 
 </body>
